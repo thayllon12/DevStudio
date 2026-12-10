@@ -1,4 +1,4 @@
-//! rustudio: a native editor for Roblox place and model files.
+//! Dev Studio: an independent native editor for Roblox place and model files.
 //!
 //! This crate is the studio: the editor (`app::Editor`), its panels and
 //! viewport, the plugin host and plugin API, the toolbox, the self-test and
@@ -578,7 +578,7 @@ pub fn run() -> eframe::Result<()> {
         std::env::consts::ARCH,
     );
     log::info!(
-        "Rustudio {} ({}) on {}/{}",
+        "Dev Studio {} ({}) on {}/{}",
         env!("CARGO_PKG_VERSION"),
         option_env!("RUSTUDIO_GIT_SHA")
             .or(option_env!("RUSTUDIO_GIT"))
