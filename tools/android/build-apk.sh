@@ -171,18 +171,22 @@ sed \
     -e "s/@VERSION_NAME@/$VERSION/g" \
     "$ROOT/tools/android/AndroidManifest.xml" > "$STAGE/AndroidManifest.xml"
 
-# 3. Stage launcher icons from existing assets/icons/.
+# 3. Decode and stage the Dev Studio launcher icon for all Android densities.
 mkdir -p \
     "$STAGE/res/mipmap-mdpi" \
     "$STAGE/res/mipmap-hdpi" \
     "$STAGE/res/mipmap-xhdpi" \
     "$STAGE/res/mipmap-xxhdpi" \
     "$STAGE/res/mipmap-xxxhdpi"
-cp "$ROOT/assets/icons/rustudio-48.png"  "$STAGE/res/mipmap-mdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-64.png"  "$STAGE/res/mipmap-hdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-128.png" "$STAGE/res/mipmap-xhdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-128.png" "$STAGE/res/mipmap-xxhdpi/ic_launcher.png"
-cp "$ROOT/assets/icons/rustudio-256.png" "$STAGE/res/mipmap-xxxhdpi/ic_launcher.png"
+ICON_B64="$ROOT/assets/icons/devstudio-icon.png.b64"
+if [ ! -f "$ICON_B64" ]; then
+    echo "Dev Studio launcher icon source is missing: $ICON_B64" >&2
+    exit 1
+fi
+base64 --decode "$ICON_B64" > "$STAGE/devstudio-icon.png"
+for DENSITY in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+    cp "$STAGE/devstudio-icon.png" "$STAGE/res/mipmap-$DENSITY/ic_launcher.png"
+done
 
 # 4. Stage bundled runtime resources (extracted on launch by RustudioActivity).
 cp "$ROOT/api-dump.json" "$STAGE/assets/resources/api-dump.json"
