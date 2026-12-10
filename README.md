@@ -1,21 +1,20 @@
 <p align="center">
-  <img src="assets/icons/rustudio-256.png" width="128" alt="rustudio icon">
+  <img src="assets/icons/rustudio-256.png" width="128" alt="Dev Studio icon">
 </p>
 
-<h1 align="center">rustudio</h1>
+<h1 align="center">Dev Studio</h1>
 
 <p align="center">
-  <a href="https://web.rustudio.org"><img src="https://img.shields.io/badge/Web-web.rustudio.org-26bdfd?logo=webassembly&logoColor=white" alt="Open Rustudio Web"></a>
-  <a href="https://web.rustudio.org/mobile"><img src="https://img.shields.io/badge/Mobile-Android%20%26%20iOS-3DDC84?logo=android&logoColor=white" alt="Download Rustudio for Android and iOS"></a>
-  <a href="https://discord.gg/pdVZpADpWr"><img src="https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white" alt="Join the rustudio Discord"></a>
-  <a href="https://ko-fi.com/beebit"><img src="https://img.shields.io/badge/Ko--fi-support%20rustudio-FF5E5B?logo=ko-fi&logoColor=white" alt="Support rustudio on Ko-fi"></a>
+  <a href="https://github.com/thayllon12/DevStudio">Dev Studio source code</a>
+  ·
+  <a href="https://github.com/rustudio-org/rustudio">Original Rustudio project</a>
 </p>
 
-**A native Linux, Windows, macOS, Android, iOS & Web Roblox Studio, written in Rust.** Open, edit and save
-Roblox places, press Play and run them with real Luau, physics, characters
-and GUIs, without Wine.
+**Dev Studio** is an independent fork of Rustudio: a native Roblox place and model editor for Linux, Windows, macOS, Android, iOS and the Web, written in Rust.
 
-> **Official repository:** [github.com/rustudio-org/rustudio](https://github.com/rustudio-org/rustudio) is the only official source and release page for rustudio. Official mobile builds (Android & iOS) are also linked from [web.rustudio.org/mobile](https://web.rustudio.org/mobile), and the browser build runs at [web.rustudio.org](https://web.rustudio.org). Forks and redistributed builds must comply with the [GPL-3.0 license](LICENSE), preserve copyright attribution, and state any modifications.
+This repository keeps the upstream engine and editor as its starting point while developing the separate **Dev Studio** identity and future modifications.
+
+> **Attribution and license:** Dev Studio is based on [rustudio-org/rustudio](https://github.com/rustudio-org/rustudio), licensed under GPL-3.0. This is an independent fork, not the official Rustudio project and not affiliated with Roblox. Original copyright notices and license terms are preserved. Changes made in this fork will be documented here.
 
 ![Editing a place in rustudio](docs/images/editor.png)
 
