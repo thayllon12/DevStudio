@@ -86,7 +86,7 @@ pub fn android_main(app: AndroidApp) {
 
 #[no_mangle]
 #[allow(clippy::too_many_arguments)]
-pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeMouseCapture(
+pub extern "C" fn Java_com_thayllon12_devstudio_RustudioActivity_nativeMouseCapture(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
     action: i32,
@@ -115,7 +115,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeMouseCa
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeHardwareMouseDetected(
+pub extern "C" fn Java_com_thayllon12_devstudio_RustudioActivity_nativeHardwareMouseDetected(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
     active: u8,
@@ -124,7 +124,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeHardwar
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativePointerCaptureChanged(
+pub extern "C" fn Java_com_thayllon12_devstudio_RustudioActivity_nativePointerCaptureChanged(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
     has_capture: u8,
