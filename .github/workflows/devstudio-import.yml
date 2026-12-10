@@ -1,0 +1,41 @@
+name: Import Rustudio source into DevStudio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .devstudio-import-trigger
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout DevStudio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import upstream source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/rustudio-org/rustudio.git /tmp/rustudio-upstream
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows/devstudio-import.yml' /tmp/rustudio-upstream/ ./
+          cat > UPSTREAM.md <<'EOF'
+          # Upstream source
+
+          DevStudio is based on the Rustudio project:
+          https://github.com/rustudio-org/rustudio
+
+          The upstream project is licensed under GPL-3.0. See the included LICENSE
+          and preserve applicable copyright and license notices in redistributed
+          versions and modifications.
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Rustudio upstream source into DevStudio"
+          git push origin HEAD:main
