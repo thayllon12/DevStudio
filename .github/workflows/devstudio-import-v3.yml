@@ -1,0 +1,30 @@
+name: DevStudio complete upstream sync
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .devstudio-import-trigger-v3
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sync every upstream tracked file
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/rustudio-org/rustudio.git /tmp/rustudio-upstream
+          rsync -a --delete --exclude='.git' --exclude='/.github/workflows/***' --exclude='/.github/upstream-workflows/***' --exclude='/.devstudio-import-trigger-v3' /tmp/rustudio-upstream/ ./
+          mkdir -p .github/upstream-workflows
+          cp -a /tmp/rustudio-upstream/.github/workflows/. .github/upstream-workflows/
+          git add -A
+          git add -f tools/parity_probe/datatypes/runs
+          git commit -m "Complete upstream file import for Dev Studio"
+          git push origin HEAD:main
