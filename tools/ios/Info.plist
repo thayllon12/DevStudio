@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Rustudio</string>
+	<string>Dev Studio</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -55,7 +55,7 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Rustudio uses the local network for Rojo/Argon File Sync and local development relays.</string>
+	<string>Dev Studio uses the local network for Rojo/Argon File Sync and local development relays.</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
