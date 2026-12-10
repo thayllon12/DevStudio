@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="io.github.rippelz.rustudio"
+    package="com.thayllon12.devstudio"
     android:versionCode="@VERSION_CODE@"
     android:versionName="@VERSION_NAME@">
 
@@ -32,7 +32,7 @@
         android:allowBackup="true">
 
         <activity
-            android:name="io.github.rippelz.rustudio.RustudioActivity"
+            android:name="com.thayllon12.devstudio.RustudioActivity"
             android:label="Dev Studio"
             android:exported="true"
             android:launchMode="singleTask"
@@ -74,7 +74,7 @@
         </activity>
 
         <service
-            android:name="io.github.rippelz.rustudio.KeepAliveService"
+            android:name="com.thayllon12.devstudio.KeepAliveService"
             android:exported="false"
             android:stopWithTask="true"
             android:foregroundServiceType="specialUse">
