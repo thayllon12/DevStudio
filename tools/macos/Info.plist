@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>rustudio</string>
+	<string>Dev Studio</string>
 	<key>CFBundleExecutable</key>
 	<string>rustudio</string>
 	<key>CFBundleIconFile</key>
