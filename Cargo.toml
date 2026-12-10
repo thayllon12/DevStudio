@@ -8,7 +8,7 @@ license = "GPL-3.0-only"
 version = "0.10.4"
 
 [package]
-name = "dev-studio"
+name = "rustudio"
 description = "Dev Studio, an independent native game editor for Roblox place and model files"
 version.workspace = true
 edition.workspace = true
