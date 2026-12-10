@@ -1373,8 +1373,8 @@ pub fn run() -> eframe::Result<()> {
         height: 64,
     };
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title("rustudio")
-        .with_app_id("rustudio")
+        .with_title("Dev Studio")
+        .with_app_id("dev-studio")
         .with_icon(icon);
     // On iOS/Android, leave inner_size unset so winit uses the full native screen
     // bounds instead of a fixed desktop window size (which letterboxes the app).
@@ -1442,7 +1442,7 @@ pub fn run() -> eframe::Result<()> {
     #[cfg(target_os = "macos")]
     macos::install_open_handler();
     let r = native_loop::run(
-        "rustudio",
+        "Dev Studio",
         options,
         Box::new(move |cc: &eframe::CreationContext<'_>| {
             #[cfg(target_os = "macos")]
